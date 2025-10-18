@@ -1,0 +1,30 @@
+version: '3.7'
+services:
+  master:
+    container_name: redis-master
+    image: redis:7.2.7
+    ports:
+      - 6379:6379
+  redis-slave-a:
+    container_name: redis-slave-a
+    image: redis:7.2.7
+    ports:
+      - 6381:6379
+    volumes:
+      - ./conf:/usr/local/etc/redis/
+    command: redis-server /usr/local/etc/redis/redis.conf
+  redis-slave-b:
+    container_name: redis-slave-b
+    image: redis:7.2.7
+    ports:
+      - 6382:6379
+    volumes:
+      - ./conf:/usr/local/etc/redis/
+    command: redis-server /usr/local/etc/redis/redis.conf
+  haproxy-reader:
+    image: haproxy:2.9
+    container_name: haproxy-reader
+    ports:
+      - "6380:6380"
+    volumes:
+      - ./conf/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro

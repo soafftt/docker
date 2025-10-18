@@ -1,0 +1,15 @@
+version: '3.7'
+services:
+  valkey-master:
+    container_name: valkey-master
+    image: valkey/valkey:7.2.8
+    ports:
+      - 6379:6379
+  valkey-slave-a:
+    container_name: valkey-slave-a
+    image: valkey/valkey:7.2.8
+    ports:
+      - 6380:6379
+    volumes:
+      - ./conf:/usr/local/etc/valkey/
+    command: valkey-server /usr/local/etc/valkey/valkey.conf
